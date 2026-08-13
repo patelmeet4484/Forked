@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Forked — see two wildly different futures from one decision." />
+  <title>Forked — One Choice. Two Futures.</title>
+  <style>
+    :root{
+      --bg:#08090d; --card:#11131a; --text:#f7f8fb; --muted:#a9afbd;
+      --line:#242936; --glow:#d9ff57; --glow2:#7a5cff;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--text);background:
+      radial-gradient(circle at 15% 0%,rgba(122,92,255,.19),transparent 35%),
+      radial-gradient(circle at 85% 10%,rgba(217,255,87,.12),transparent 28%),
+      var(--bg);min-height:100vh;
+    }
+    .wrap{max-width:1120px;margin:auto;padding:0 22px}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:24px 0}
+    .brand{font-weight:900;font-size:22px;letter-spacing:-.8px}
+    .brand span{color:var(--glow)}
+    .pill{border:1px solid var(--line);background:rgba(255,255,255,.03);padding:9px 13px;border-radius:999px;color:var(--muted);font-size:13px}
+    .hero{padding:70px 0 36px;text-align:center}
+    .eyebrow{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--glow);font-weight:800}
+    h1{font-size:clamp(52px,9vw,102px);line-height:.93;letter-spacing:-5px;margin:17px auto 22px;max-width:980px}
+    .sub{font-size:clamp(17px,2.3vw,23px);line-height:1.5;color:var(--muted);max-width:720px;margin:auto}
+    .app{
+      max-width:920px;margin:42px auto 70px;padding:22px;border:1px solid var(--line);
+      background:rgba(17,19,26,.88);backdrop-filter:blur(16px);border-radius:26px;
+      box-shadow:0 25px 90px rgba(0,0,0,.36)
+    }
+    label{font-size:13px;font-weight:800;color:#dce0e8}
+    textarea,input{
+      width:100%;margin-top:9px;background:#090b10;border:1px solid #2b3040;color:white;
+      padding:16px;border-radius:15px;outline:none;font-size:16px
+    }
+    textarea{min-height:92px;resize:vertical}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+    button{
+      width:100%;border:0;border-radius:15px;padding:17px 18px;font-size:16px;font-weight:900;cursor:pointer;
+      background:var(--glow);color:#08090d;transition:.2s transform,.2s opacity
+    }
+    button:hover{transform:translateY(-1px)}
+    button:active{transform:translateY(0)}
+    .secondary{background:#1b1e28;color:white;border:1px solid #303646}
+    .results{display:none;margin-top:22px}
+    .results.show{display:block}
+    .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .future{background:#0b0d13;border:1px solid var(--line);border-radius:20px;padding:20px}
+    .future.a{box-shadow:inset 0 3px 0 var(--glow)}
+    .future.b{box-shadow:inset 0 3px 0 var(--glow2)}
+    .future h3{font-size:23px;margin:4px 0 15px;letter-spacing:-.6px}
+    .tag{display:inline-block;padding:5px 9px;border-radius:999px;background:#181b24;color:#b8becb;font-size:12px}
+    .timeline{display:grid;gap:12px}
+    .event{display:grid;grid-template-columns:64px 1fr;gap:10px;padding-top:11px;border-top:1px solid #1d212b}
+    .year{font-size:12px;color:#7f8798;font-weight:800}
+    .event p{margin:0;color:#d9dce4;line-height:1.45;font-size:14px}
+    .score{font-size:33px;font-weight:950;letter-spacing:-1px;margin:18px 0 3px}
+    .score-note{font-size:12px;color:#8f97a8}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+    .how{padding:30px 0 90px}
+    .section-title{text-align:center;font-size:34px;letter-spacing:-1.3px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+    .card{border:1px solid var(--line);background:#0f1117;border-radius:18px;padding:20px}
+    .card b{font-size:17px}.card p{color:var(--muted);line-height:1.5;font-size:14px;margin-bottom:0}
+    footer{border-top:1px solid var(--line);padding:30px 0 50px;color:#72798a;font-size:13px;text-align:center}
+    .tiny{font-size:12px;color:#697183;margin-top:12px}
+    @media(max-width:700px){
+      h1{letter-spacing:-3px}
+      .choices,.result-grid,.cards,.actions{grid-template-columns:1fr}
+      .hero{padding-top:44px}
+      .app{padding:15px;border-radius:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">FORKED<span>.</span></div>
+      <div class="pill">One choice. Two futures.</div>
+    </nav>
+
+    <section class="hero">
+      <div class="eyebrow">Your alternate-life simulator</div>
+      <h1>What if you chose differently?</h1>
+      <p class="sub">Enter a decision you're stuck on. Forked creates two wildly different future timelines so you can see the story on both sides.</p>
+    </section>
+
+    <section class="app">
+      <label for="decision">THE DECISION</label>
+      <textarea id="decision" placeholder="Example: Should I quit my job and start a business?"></textarea>
+
+      <div class="choices">
+        <div>
+          <label for="a">OPTION A</label>
+          <input id="a" placeholder="Quit and build the business" />
+        </div>
+        <div>
+          <label for="b">OPTION B</label>
+          <input id="b" placeholder="Keep my job" />
+        </div>
+      </div>
+
+      <button id="generate">Split My Timeline →</button>
+      <div class="tiny">For entertainment and reflection — not financial, legal, medical, or professional advice.</div>
+
+      <div id="results" class="results">
+        <div class="result-grid">
+          <div class="future a">
+            <span class="tag">TIMELINE A</span>
+            <h3 id="titleA"></h3>
+            <div class="timeline" id="timelineA"></div>
+            <div class="score" id="scoreA"></div>
+            <div class="score-note">chaos-adjusted possibility score</div>
+          </div>
+          <div class="future b">
+            <span class="tag">TIMELINE B</span>
+            <h3 id="titleB"></h3>
+            <div class="timeline" id="timelineB"></div>
+            <div class="score" id="scoreB"></div>
+            <div class="score-note">chaos-adjusted possibility score</div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="again">Generate Another Future</button>
+          <button id="share">Share My Fork</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="how">
+      <h2 class="section-title">Designed to be addictive—in a good way.</h2>
+      <div class="cards">
+        <div class="card"><b>⚡ 10-second payoff</b><p>No account. No setup. Type a decision and immediately get two alternate timelines.</p></div>
+        <div class="card"><b>🧠 Personal by default</b><p>Career, relationships, money, travel, ridiculous bets—every result starts with the visitor's own dilemma.</p></div>
+        <div class="card"><b>📲 Built to share</b><p>The result is naturally screenshot-friendly and gives people a reason to send their “other life” to friends.</p></div>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Forked. The future is unverified.</footer>
+  </div>
+
+<script>
+const $ = id => document.getElementById(id);
+const events = {
+  bold: [
+    "You make the move sooner than expected. The first month feels suspiciously quiet.",
+    "A random conversation creates an opportunity you could not have planned.",
+    "You hit an annoying setback that forces you to get much better at the thing that matters.",
+    "Someone who doubted the choice starts asking you how you did it.",
+    "Your routine changes enough that your old life starts feeling like it belonged to somebody else.",
+    "You discover the original goal was smaller than what you actually wanted.",
+    "The decision costs more energy than expected—but buys you a story you keep telling.",
+    "A side effect of the choice becomes more valuable than the choice itself."
+  ],
+  steady: [
+    "Life gets calmer. You notice benefits that were invisible when everything felt urgent.",
+    "You avoid one major headache and quietly thank your past self.",
+    "A familiar path becomes surprisingly useful because you know how to navigate it.",
+    "You build momentum slowly enough that almost nobody notices—until they do.",
+    "You keep more optionality than expected and use it at exactly the right moment.",
+    "Something you nearly dismissed turns into the best part of this path.",
+    "You get bored, make one small change, and accidentally open a better door.",
+    "The safe-looking choice develops a plot twist of its own."
+  ]
+};
+
+function hash(s){
+  let h=2166136261;
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}
+  return Math.abs(h>>>0);
+}
+function pick(arr, seed, i){ return arr[(seed + i*7 + Math.floor(seed/(i+3))) % arr.length]; }
+function clean(v,fallback){ return v.trim() || fallback; }
+
+function build(option, seed, mode){
+  const years = ["3 months","1 year","3 years","5 years"];
+  let pool = mode==="a" ? events.bold : events.steady;
+  return years.map((y,i)=>`
+    <div class="event">
+      <div class="year">${y}</div>
+      <p>${pick(pool,seed,i)} <strong>${i===3 ? "The weird part: you still wonder about the other timeline." : ""}</strong></p>
+    </div>`).join("");
+}
+
+function generate(){
+  const d=clean($("decision").value,"A choice that could change everything");
+  const a=clean($("a").value,"Take the leap");
+  const b=clean($("b").value,"Stay the course");
+  const seedA=hash(d+a), seedB=hash(d+b+"fork");
+  $("titleA").textContent=a;
+  $("titleB").textContent=b;
+  $("timelineA").innerHTML=build(a,seedA,"a");
+  $("timelineB").innerHTML=build(b,seedB,"b");
+  $("scoreA").textContent=(61+(seedA%38))+"%";
+  $("scoreB").textContent=(61+(seedB%38))+"%";
+  $("results").classList.add("show");
+  $("results").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("generate").addEventListener("click",generate);
+$("again").addEventListener("click",generate);
+$("share").addEventListener("click", async ()=>{
+  const a=clean($("a").value,"Take the leap"), b=clean($("b").value,"Stay the course");
+  const text=`I just forked my life: "${a}" vs "${b}". Which timeline would you pick?`;
+  if(navigator.share){
+    try{await navigator.share({title:"My Forked Timeline",text,url:location.href})}catch(e){}
+  }else{
+    await navigator.clipboard.writeText(text+" "+location.href);
+    $("share").textContent="Copied!";
+    setTimeout(()=>$("share").textContent="Share My Fork",1400);
+  }
+});
+$("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
